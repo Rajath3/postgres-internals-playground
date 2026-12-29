@@ -1,0 +1,32 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/lessons.test.mjs tests/experiments.test.mjs tests/cases.test.mjs",
+    "start": "npm run build && node serve.mjs",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "@fontsource-variable/inter": "^5.2.5",
+    "gifenc": "^1.0.3",
+    "lucide-react": "^0.515.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "name": "postgres-internals-playground",
+  "version": "3.0.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "description": "Interactive PostgreSQL lessons, query plans and debugging cases with a private, in-browser SQL lab.",
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0",
+    "esbuild": "^0.25.0"
+  }
+}

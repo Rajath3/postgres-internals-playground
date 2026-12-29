@@ -1,0 +1,993 @@
+/* The navigation stays fixed while lessons have their own reading width. */
+:root {
+  --rail: 264px;
+  --side: #f6f8fc;
+  --ink: #101d36;
+  --text: #35445c;
+  --muted: #546583;
+  --line: #dce3ef;
+  --blue: #2454dc;
+  --tint: #e5edff;
+  --pre: #f4f7fc;
+  --stage: #f9fbff;
+  --dot: #d6e1f3;
+  --shadow: 0 2px 3px #253c6905, 0 6px 22px #253c6904;
+}
+html.large {
+  font-size: 115%;
+  --rail: 294px;
+}
+html[data-theme='dark'] {
+  --shadow: 0 2px 4px #0002;
+  --pre: #1a253a;
+  --ink: #f1f5ff;
+  --text: #d2ddf1;
+  --muted: #abbad2;
+  --line: #34425d;
+  --side: #101725;
+  --blue: #95b9ff;
+}
+body {
+  font-variant-numeric: tabular-nums;
+}
+.brand {
+  font-size: 1.22rem;
+  min-height: 66px;
+  padding: 0 22px;
+  letter-spacing: -0.65px;
+}
+.version,
+.solved,
+kbd {
+  border-radius: 5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  padding: 3px 6px;
+  line-height: 1.2;
+}
+.version {
+  background: var(--tint);
+  color: var(--blue);
+}
+.solved,
+.partial {
+  margin-left: auto;
+}
+.solved {
+  font-weight: 520;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.partial {
+  border: 2px solid var(--green);
+  height: 12px;
+  width: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--green) 50%, transparent 50%);
+}
+nav {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 13px 12px;
+  flex: 1;
+}
+nav button {
+  min-height: 36px;
+  height: auto;
+  padding: 8px 12px;
+  font-size: 0.915rem;
+  line-height: 1.3;
+  gap: 11px;
+  font-weight: 495;
+}
+nav h4 {
+  margin: 20px 12px 7px;
+  font-size: 0.735rem;
+  letter-spacing: 1.05px;
+  color: var(--muted);
+}
+nav button.active {
+  box-shadow: inset 3px 0 0 var(--blue);
+  border-radius: 4px 9px 9px 4px;
+}
+nav button:hover:enabled {
+  background: var(--tint);
+}
+.tools {
+  padding: 6px 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.tools button {
+  font-weight: 590;
+  color: var(--ink);
+}
+.progress {
+  padding: 14px 0 17px;
+  margin: 0 22px;
+}
+.progress small {
+  display: block;
+  font-size: 0.78rem;
+}
+.progress .meter {
+  margin: 9px 0;
+}
+header {
+  height: 62px;
+  padding: 0 4%;
+  border-color: var(--line);
+}
+.topright {
+  gap: 23px;
+}
+.topright button,
+.topright a {
+  color: var(--text);
+  min-height: 32px;
+}
+.topright .find {
+  border: 1px solid var(--line);
+  padding: 5px 8px 5px 10px;
+  background: var(--side);
+  border-radius: 9px;
+  min-width: 160px;
+  color: var(--muted);
+}
+.topright .find svg {
+  width: 16px;
+}
+.find kbd {
+  margin-left: auto;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  background: var(--bg);
+}
+.topright button[aria-pressed='true'] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.topright button[aria-pressed] svg {
+  width: 23px;
+  height: 23px;
+}
+article {
+  padding-top: 28px;
+  width: 92%;
+  max-width: 1120px;
+}
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.043em;
+  font-size: clamp(2rem, 2.6vw, 2.4rem);
+}
+.sub {
+  font-size: 1.075rem;
+  color: var(--text);
+  max-width: 74ch;
+  margin: 7px 0 21px;
+}
+p {
+  font-size: 1.035rem;
+  letter-spacing: -0.008em;
+  line-height: 1.69;
+}
+.headActions,
+.terms,
+.evidence,
+.searchbox,
+.pinned,
+.predict > div,
+.previous {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.headActions button {
+  font-weight: 560;
+}
+.startTask {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: transparent;
+  box-shadow: none;
+}
+.panel {
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.queryTabs {
+  background: var(--bg);
+  padding: 0 18px;
+  border-radius: 14px 14px 0 0;
+}
+.queryTabs div {
+  gap: 21px;
+}
+.queryTabs button {
+  font-size: 0.91rem;
+  padding: 12px 4px;
+}
+.queryTabs span {
+  font-size: 0.87rem;
+}
+.query {
+  background: var(--pre);
+  padding: 12px 16px;
+  min-height: 64px;
+}
+.editor,
+.sample {
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.editor input {
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+.editor code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.kw {
+  color: #553ac3;
+}
+.primary,
+.play {
+  background: #285bea;
+}
+.simulation {
+  background:
+    radial-gradient(var(--dot) 0.86px, transparent 1px) center/18px 18px,
+    linear-gradient(180deg, var(--stage), var(--bg));
+}
+.simtop {
+  top: 18px;
+  left: 21px;
+  right: 22px;
+}
+.simtop h3 {
+  font-weight: 630;
+  gap: 12px;
+}
+.simMark {
+  letter-spacing: 0;
+  font-size: 0.79rem;
+  font-weight: 540;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  order: 2;
+  padding-left: 12px;
+}
+.stage {
+  min-height: 243px;
+  padding: 49px 3% 23px;
+}
+.art {
+  width: min(80%, 133px);
+}
+.node {
+  font-size: 0.98rem;
+  gap: 4px;
+  color: var(--text);
+}
+.label {
+  border: 1px solid transparent;
+}
+.now .label {
+  background: #275ae4;
+  color: #fff;
+  box-shadow: 0 3px 9px #194ac41c;
+}
+.now .art:before {
+  background: radial-gradient(closest-side, #82adff45, transparent);
+}
+.drawBox {
+  max-width: 875px;
+}
+.miniSteps {
+  margin-top: 4px;
+}
+.miniSteps button {
+  font-size: 0.93rem;
+}
+.player {
+  padding: 12px 20px;
+  gap: 16px;
+}
+.player > button:not(.play) {
+  width: 32px;
+  height: 34px;
+  border-radius: 7px;
+}
+.player > button:not(.play):hover:enabled {
+  background: var(--tint);
+}
+.count,
+.speed {
+  font-size: 0.9rem;
+}
+.speed {
+  height: 34px;
+}
+.detail {
+  gap: 28px;
+  padding: 23px 24px;
+  grid-template-columns: 1.2fr 1fr;
+}
+.detail h2 {
+  font-size: 1.21rem;
+}
+.detail p {
+  margin-top: 10px;
+}
+.output {
+  background: var(--side);
+  padding: 17px 19px;
+  align-self: stretch;
+}
+.output h5 {
+  font-size: 0.9rem;
+  font-weight: 580;
+}
+pre {
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+.tabs button {
+  height: 49px;
+  font-size: 0.92rem;
+}
+.terms {
+  margin-top: 14px;
+  gap: 9px 14px;
+  flex-wrap: wrap;
+}
+.terms button {
+  font-size: 0.875rem;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  color: var(--blue);
+  padding: 3px 0;
+}
+footer span {
+  line-height: 1.5;
+}
+.query button.run {
+  white-space: nowrap;
+}
+.menu button {
+  height: auto;
+  min-height: 36px;
+}
+.prompt,
+.ops,
+.options {
+  line-height: 1.55;
+}
+.options button {
+  min-height: 40px;
+  height: auto;
+  padding: 9px 13px;
+}
+.inside .small,
+.ops span,
+.hint,
+.config,
+.config button,
+.switch button,
+.labNav button,
+.inspect td,
+.inspect th {
+  font-size: 0.9rem;
+}
+.livebox p {
+  font-size: 1.015rem;
+  line-height: 1.6;
+  max-width: 72ch;
+}
+.labNav {
+  gap: 21px;
+}
+.labNav button.pick,
+.queryTabs button.pick,
+.miniSteps button.pick {
+  color: var(--blue);
+}
+.labNav svg {
+  color: var(--green);
+}
+.labAction code,
+.livebox pre {
+  font-size: 0.98rem;
+}
+.outputLive h4 {
+  color: var(--blue);
+  font-size: 0.93rem;
+  font-weight: 610;
+}
+.hbars > div {
+  font-size: 0.92rem;
+  grid-template-columns: 85px minmax(25px, 1fr) auto;
+}
+.nodes button {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.nodes button span {
+  overflow-wrap: anywhere;
+}
+.explainNode {
+  font-size: 0.91rem;
+}
+.results {
+  align-items: start;
+}
+.facts span {
+  font-size: 0.85rem;
+}
+.evidence {
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+  gap: 8px 18px;
+  background: var(--pre);
+  color: var(--text);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+}
+.evidence b {
+  color: var(--blue);
+  font-weight: 620;
+}
+.fixes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+.fixes button {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  padding: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-width: 0;
+}
+.fixes b {
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+.fixes code {
+  font-size: 0.87rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.fixes button:hover:enabled,
+.fixes button.chosen {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.review {
+  border-radius: 11px;
+  padding: 17px 21px;
+  background: var(--pre);
+  margin-bottom: 17px;
+}
+.review.good,
+.review.retry {
+  border-left: 4px solid var(--green);
+}
+.review.retry {
+  border-color: var(--orange);
+}
+.review p {
+  margin-top: 6px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+.hintBtn,
+.pin {
+  color: var(--blue);
+}
+.pin {
+  margin: 0 0 15px;
+}
+.predict {
+  margin: 20px 0 16px;
+}
+.predict b {
+  font-size: 0.94rem;
+  font-weight: 570;
+}
+.predict > div {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.predict button {
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.predict .marked {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.livebox details {
+  margin-top: 13px;
+}
+.previous {
+  flex-direction: column;
+  align-items: stretch;
+  max-height: 225px;
+  overflow-y: auto;
+}
+.previous button {
+  background: var(--pre);
+  padding: 8px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+.pinned {
+  background: var(--tint);
+  padding: 10px 13px;
+  margin-top: 12px;
+  border-radius: 9px;
+  font-size: 0.92rem;
+}
+.pinned code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pinned button {
+  margin-left: auto;
+}
+.finder {
+  width: min(94vw, 650px);
+  max-height: 82dvh;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 100px #0d183c35;
+}
+.finder::backdrop {
+  background: #0c1c435f;
+  backdrop-filter: blur(5px);
+}
+.searchbox {
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  height: 62px;
+}
+.searchbox input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 1.05rem;
+}
+.matches {
+  padding: 20px 23px;
+  max-height: calc(82dvh - 64px);
+  overflow: auto;
+}
+.finder h4 {
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.lessonlist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.lessonlist button {
+  padding: 9px;
+  border-radius: 7px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.lessonlist button:hover {
+  background: var(--tint);
+}
+.matches section {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.matches section p {
+  margin: 6px 0;
+  font-size: 0.98rem;
+}
+.matches section button {
+  color: var(--blue);
+  padding: 5px 0;
+}
+@media (max-height: 910px) {
+  nav h4 {
+    margin: 14px 11px 6px;
+  }
+  nav button {
+    padding: 6px 11px;
+    min-height: 33px;
+  }
+  .progress {
+    padding: 11px 0;
+  }
+  .brand {
+    min-height: 57px;
+    height: 57px;
+  }
+  .tools {
+    padding: 3px 0 6px;
+  }
+}
+@media (max-width: 1200px) {
+  :root {
+    --rail: 232px;
+  }
+  .brand {
+    padding: 0 15px;
+    font-size: 1.14rem;
+  }
+  nav {
+    padding: 0 10px 12px;
+  }
+  nav button {
+    font-size: 0.875rem;
+    gap: 9px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .topright {
+    gap: 15px;
+  }
+  .topright .find {
+    min-width: auto;
+  }
+  .detail {
+    gap: 18px;
+  }
+  .labNav {
+    gap: 14px;
+  }
+  .headActions button {
+    padding: 0 10px;
+  }
+  .editor {
+    font-size: 0.94rem;
+  }
+  .node {
+    font-size: 0.88rem;
+  }
+  .label {
+    padding: 5px 9px;
+  }
+}
+@media (max-width: 1050px) {
+  .topright .find kbd {
+    display: none;
+  }
+  .path {
+    gap: 8px;
+  }
+  .topright a span,
+  .topright a svg:last-child {
+    display: none;
+  }
+  .fixes {
+    grid-template-columns: 1fr;
+  }
+  .fixes button {
+    gap: 5px;
+    padding: 12px;
+  }
+  .drawer aside {
+    width: min(304px, 92vw);
+  }
+}
+@media (max-width: 960px) {
+  .drawer aside {
+    width: min(300px, 90vw);
+  }
+  .drawer nav button {
+    font-size: 0.95rem;
+    min-height: 42px;
+  }
+}
+@media (max-width: 760px) {
+  .topright .find {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .topright .find span,
+  .topright i,
+  .topright a,
+  .export span,
+  .export .lucide-chevron-down,
+  .simMark {
+    display: none;
+  }
+  .topright {
+    gap: 20px;
+  }
+  .topright .find svg {
+    width: 20px;
+    height: 20px;
+  }
+  .headActions {
+    gap: 6px;
+  }
+  .headActions button {
+    height: 36px;
+    padding: 0 9px;
+    font-size: 0.84rem;
+  }
+  .heading h1 {
+    font-size: 1.65rem;
+  }
+  .sub {
+    font-size: 1rem;
+    line-height: 1.48;
+    margin: 7px 0 16px;
+  }
+  article {
+    padding: 21px 0 34px;
+  }
+  .stage {
+    min-height: 0;
+    padding: 49px 0 22px;
+  }
+  .node {
+    font-size: 0.78rem;
+  }
+  .art {
+    width: min(93%, 112px);
+  }
+  .node .label {
+    padding: 4px 5px;
+  }
+  .detail {
+    padding: 18px;
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    gap: 16px;
+    padding: 0 16px;
+  }
+  .tabs button {
+    font-size: 0.86rem;
+  }
+  .player {
+    padding: 10px 14px;
+    gap: 11px;
+  }
+  .count,
+  .speed {
+    font-size: 0.82rem;
+  }
+  .player > button:not(.play) {
+    width: 26px;
+  }
+  .simtop {
+    left: 15px;
+    right: 15px;
+    top: 16px;
+  }
+  .simtop h3 {
+    font-size: 0.91rem;
+  }
+  .miniSteps {
+    gap: 5px;
+  }
+  .miniSteps button {
+    font-size: 0.81rem;
+  }
+  .simopts .viewchange {
+    font-size: 0.78rem;
+  }
+  .queryTabs {
+    padding: 0 11px;
+  }
+  .queryTabs div {
+    gap: 12px;
+  }
+  .queryTabs button {
+    font-size: 0.87rem;
+  }
+  .query {
+    padding: 11px 13px;
+  }
+  .editor,
+  .sample {
+    font-size: 0.94rem;
+  }
+  .editor input {
+    font-size: 1rem;
+  }
+  .livebox pre {
+    font-size: 0.9rem;
+  }
+  .labNav {
+    gap: 5px 15px;
+  }
+  .labNav button {
+    font-size: 0.86rem;
+  }
+  .config input {
+    max-width: 40vw;
+  }
+  .livebox .flex {
+    gap: 8px;
+  }
+  .hintBtn {
+    flex: none;
+  }
+  .detail p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .detail h2 {
+    font-size: 1.15rem;
+  }
+  .review {
+    padding: 15px;
+  }
+  .config,
+  .config button,
+  .switch button {
+    font-size: 0.88rem;
+  }
+}
+@media (max-width: 540px) {
+  .topright {
+    gap: 19px;
+  }
+  .path {
+    max-width: 59%;
+  }
+  .headActions .startTask {
+    font-size: 0;
+    gap: 0;
+  }
+  .headActions .startTask svg {
+    width: 18px;
+  }
+  .headActions button {
+    width: 36px;
+  }
+  .heading h1 {
+    font-size: 1.63rem;
+    line-height: 1.2;
+  }
+  .flow:has(.node:nth-child(5)) .node {
+    font-size: clamp(0.68rem, 3.1vw, 0.81rem);
+  }
+  .node .label {
+    padding: 4px 2px;
+  }
+  .miniSteps {
+    flex-wrap: wrap;
+  }
+  .stage .node {
+    font-size: 0.77rem;
+  }
+  .signal {
+    font-size: 0.74rem;
+  }
+  .lessonlist {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    gap: 15px;
+  }
+  .tabs button {
+    font-size: 0.83rem;
+  }
+  .drawBox {
+    padding-top: 54px;
+  }
+  .mobileSummary {
+    font-size: 0.88rem;
+  }
+  .risk {
+    font-size: 0.75rem;
+  }
+  .queryTabs div {
+    gap: 2px;
+  }
+  .progress small {
+    display: block;
+  }
+  .queryTabs button {
+    padding: 10px 5px;
+  }
+  .tabs svg {
+    display: none;
+  }
+  .menu button {
+    font-size: 0.8rem;
+  }
+  .detail {
+    padding: 16px;
+  }
+  .query .run {
+    padding: 0 12px;
+  }
+  .switch button {
+    min-height: 36px;
+  }
+  .config label {
+    max-width: 100%;
+  }
+  .flow:has(.node:nth-child(5)) .node {
+    min-width: 0;
+  }
+  .flow:has(.node:nth-child(5)) .label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .livebox .codebox {
+    overflow-wrap: anywhere;
+  }
+  .nodes button {
+    font-size: 0.84rem;
+  }
+  .labAction button {
+    padding: 0 8px;
+    min-height: 36px;
+  }
+  header {
+    height: 55px;
+  }
+}
+@media (max-width: 400px) {
+  .simtop h3 {
+    max-width: 49%;
+  }
+  .simtop .simopts {
+    gap: 14px;
+  }
+  .queryTabs button,
+  .tabs button,
+  .miniSteps button {
+    font-size: 0.79rem;
+  }
+  .player {
+    gap: 9px;
+  }
+  .player .count {
+    font-size: 0.8rem;
+  }
+  .queryTabs button {
+    padding: 10px 2px;
+  }
+  .labAction .reset {
+    margin-left: 0;
+  }
+  .labNav button {
+    font-size: 0.8rem;
+  }
+  .heading h1 {
+    font-size: 1.52rem;
+  }
+}
